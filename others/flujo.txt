@@ -1,0 +1,20 @@
+# 1. Preparar el dataset (filtra solo autos y redimensiona a 256x256)
+python data/prepare_dataset.py \
+    --source ./Car-Detection-using-yolo-1 \
+    --output ./dataset \
+    --car-ids 0        # Para Roboflow. Para Kaggle usar: --car-ids 0 3 5
+
+# 2. Entrenar
+python train.py
+
+# 3. Inferencia sobre una imagen
+python infer.py --source foto.jpg --checkpoint checkpoints/best.pth
+
+# 4. Inferencia sobre un directorio
+python infer.py --source ./dataset/images/val --checkpoint checkpoints/best.pth
+
+# 5. Inferencia sobre video
+python infer.py --source video.mp4 --checkpoint checkpoints/best.pth --save-video
+
+# 6. Probar el pipeline sin pesos entrenados
+python infer.py --source foto.jpg --demo

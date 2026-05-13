@@ -1,0 +1,6 @@
+# Ignorar pesos de modelos (PyTorch)
+*.pth
+
+# Ignorar las carpetas de los datasets
+car_detection_dataset/
+dataset/

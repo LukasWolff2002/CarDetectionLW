@@ -1,0 +1,6 @@
+# Dependencias del proyecto car_detector
+# DINOv3 requiere PyTorch >= 2.7.1
+
+torch>=2.7.1
+torchvision>=0.20.0
+Pillow>=10.0.0
